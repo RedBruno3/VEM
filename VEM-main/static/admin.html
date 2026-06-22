@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Catálogo Admin — Validador de Figurinhas VEM.">
+    <title>Painel Admin | Figurinhas VEM</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <style>
+        .admin-layout { max-width: 1100px; }
+        .grid-layout { display: grid; grid-template-columns: 1fr 2fr; gap: var(--space-xl); align-items: start; }
+        @media (max-width: 768px) { .grid-layout { grid-template-columns: 1fr; } }
+        
+        .form-panel { background: rgba(255,255,255,0.05); padding: var(--space-lg); border-radius: var(--radius-md); border: 1px solid var(--glass-border); }
+    </style>
+</head>
+<body>
+
+    <!-- Modal de Login -->
+    <div class="login-modal" id="login-modal" role="dialog" aria-labelledby="login-title" aria-modal="true">
+        <div class="login-modal__card">
+            <div style="text-align:center; font-size:2.5rem; margin-bottom:0.5rem;" aria-hidden="true">🔐</div>
+            <h1 class="login-modal__title" id="login-title">Acesso Administrativo</h1>
+            <div class="error-banner" id="login-error" role="alert" aria-live="assertive"></div>
+            <form id="login-form" novalidate>
+                <div class="form-group">
+                    <label class="form-group__label" for="admin-token">Token de Curador</label>
+                    <input class="form-group__input" type="password" id="admin-token" required>
+                </div>
+                <button class="btn" type="submit" id="login-btn"><span class="btn__text">Entrar</span></button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Painel Admin -->
+    <div class="admin-layout" id="admin-panel" style="display:none;">
+
+        <header class="admin-header">
+            <div>
+                <h1 class="admin-header__title">🛡️ Catálogo Oficial</h1>
+                <p class="header__subtitle">Gerenciamento de figurinhas cadastradas</p>
+            </div>
+            <div class="admin-header__actions">
+                <button class="btn btn--secondary" id="logout-btn">Sair</button>
+            </div>
+        </header>
+
+        <div class="stats-row">
+            <div class="stat-card">
+                <div class="stat-card__value" id="stat-total">0</div>
+                <div class="stat-card__label">Figurinhas no Catálogo</div>
+            </div>
+        </div>
+
+        <div class="grid-layout">
+            <!-- Coluna 1: Formulário de Cadastro -->
+            <div class="form-panel">
+                <h2 style="font-size:1.2rem; margin-bottom:1rem;">Nova Figurinha</h2>
+                <div class="error-banner" id="form-error"></div>
+                
+                <form id="cadastro-form">
+                    <div class="form-group">
+                        <label class="form-group__label">Código (Ex: BRA-10)</label>
+                        <input class="form-group__input" type="text" id="cad-codigo" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-group__label">Jogador / Item</label>
+                        <input class="form-group__input" type="text" id="cad-jogador" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-group__label">Tipo / Raridade</label>
+                        <input class="form-group__input" type="text" id="cad-tipo" placeholder="Ex: Holográfica Ouro" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-group__label">Peso Oficial</label>
+                        <input class="form-group__input" type="text" id="cad-peso" placeholder="Ex: 1.14g" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-group__label">Marcas de Autenticidade (Como validar)</label>
+                        <textarea class="form-group__input" id="cad-marcas" rows="4" style="resize:vertical;" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-group__label">Imagem da Figurinha (Opcional)</label>
+                        <input class="form-group__input" type="file" id="cad-imagem" accept="image/*" style="padding: 8px 10px;">
+                    </div>
+                    <button class="btn" type="submit" id="cad-submit-btn">Adicionar ao Catálogo</button>
+                </form>
+            </div>
+
+            <!-- Coluna 2: Tabela -->
+            <div class="data-table-wrapper">
+                <table class="data-table" id="data-table">
+                    <thead>
+                        <tr>
+                            <th style="width: 60px;">Foto</th>
+                            <th>Código</th>
+                            <th>Jogador</th>
+                            <th>Tipo</th>
+                            <th>Peso</th>
+                        </tr>
+                    </thead>
+                    <tbody id="table-body">
+                        <!-- Render via JS -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Sticker Modal -->
+<div id="sticker-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="sticker-modal-title">
+  <div class="modal-content">
+    <button class="modal-close" aria-label="Fechar" onclick="closeStickerModal()">✖️</button>
+    <div class="modal-header">
+      <span class="modal-flag" id="sticker-modal-flag"></span>
+      <h2 class="modal-name" id="sticker-modal-title"></h2>
+    </div>
+    <div class="modal-body">
+      <img class="modal-image" id="sticker-modal-image" src="" alt="Figurinha" style="max-width:100%; height:auto; display:none;" />
+      <div class="modal-placeholder" style="display:none; text-align:center; font-size:0.8rem; color:var(--text-placeholder);">Sem foto</div>
+    </div>
+  </div>
+</div>
+<script src="/static/js/admin.js?v=2"></script>
+</body>
+</html>
